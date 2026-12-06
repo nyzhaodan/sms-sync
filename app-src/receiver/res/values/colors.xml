@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#2563EB</color>
+    <color name="primaryDark">#1D4ED8</color>
+    <color name="primarySoft">#E8F0FE</color>
+    <color name="bg">#F4F6F9</color>
+    <color name="card">#FFFFFF</color>
+    <color name="line">#E6EAF0</color>
+    <color name="txt">#131A22</color>
+    <color name="txt2">#6B7684</color>
+    <color name="danger">#E5484D</color>
+    <color name="warn">#F59E0B</color>
+    <color name="white">#FFFFFF</color>
+</resources>

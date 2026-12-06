@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>短信同步 · 局域网短信转发</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --line:#e6eaf0;
+    --txt:#0f172a; --txt2:#64748b; --green:#16a34a; --blue:#2563eb;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.6;padding:32px 18px 64px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  .hero{text-align:center;margin-bottom:28px}
+  .logo{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 14px;
+    background:linear-gradient(135deg,#22c55e,#0ea5e9);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;color:#fff;box-shadow:0 8px 24px rgba(14,165,233,.28);
+  }
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+  .sub{color:var(--txt2);font-size:14px;margin:0}
+  .badge{display:inline-block;margin-top:12px;font-size:12px;color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd;border-radius:999px;padding:3px 12px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+  h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--blue)}
+
+  p{margin:0 0 10px;font-size:14.5px;color:#334155}
+  .muted{color:var(--txt2);font-size:13px}
+
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.dl{grid-template-columns:1fr}}
+  .dl-item{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fbfcfe}
+  .dl-item .tag{font-size:12px;font-weight:600;letter-spacing:.5px;color:#fff;border-radius:999px;padding:2px 10px;display:inline-block;margin-bottom:10px}
+  .tag.g{background:var(--green)}
+  .tag.b{background:var(--blue)}
+  .dl-item h3{margin:0 0 4px;font-size:16px}
+  .dl-item .fname{font-size:12px;color:var(--txt2);word-break:break-all;margin-bottom:14px}
+  .btn{
+    display:block;text-align:center;text-decoration:none;font-weight:600;font-size:15px;
+    color:#fff;border-radius:12px;padding:12px;transition:.18s;
+  }
+  .btn.g{background:var(--green)}
+  .btn.b{background:var(--blue)}
+  .btn:active{transform:scale(.98);filter:brightness(.95)}
+
+  ol,ul{margin:0;padding-left:20px;font-size:14.5px;color:#334155}
+  li{margin-bottom:7px}
+  code{background:#eef2f7;border-radius:6px;padding:1px 6px;font-size:13px;color:#0f172a}
+
+  .log{font-size:14px}
+  .log .ver{font-weight:700;color:var(--txt)}
+  .log ul{margin:6px 0 16px}
+  .log li{color:#475569}
+
+  .warn{background:#fff8e6;border:1px solid #ffe1a8;border-radius:14px;padding:14px 16px;font-size:13.5px;color:#854d0e}
+  .foot{text-align:center;color:var(--txt2);font-size:12.5px;margin-top:26px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="logo">✉</div>
+    <h1>短信同步</h1>
+    <p class="sub">有卡手机收短信，无卡手机／AI 立刻拿到验证码</p>
+    <span class="badge">v1.2.0 · 局域网直连 · 不经过服务器</span>
+  </div>
+
+  <div class="card">
+    <h2>这是什么</h2>
+    <p>两台安卓手机装在同一局域网里：<b>发送端</b>装在有 SIM 卡的手机上，收到短信自动转发；<b>接收端</b>装在没卡的手机／平板上，像真的收到短信一样入库、弹通知，还开一个 HTTP 接口给 AI 直接取验证码。</p>
+    <p class="muted">全程局域网点对点传输，不经过任何服务器；两台设备靠 UDP 广播互相发现，点一下就自动连上，不用手填 IP。</p>
+  </div>
+
+  <div class="card" id="download">
+    <h2>下载</h2>
+    <div class="dl">
+      <div class="dl-item">
+        <span class="tag g">发送端</span>
+        <h3>装在有卡手机上</h3>
+        <div class="fname">smssync-sender.apk</div>
+        <a class="btn g" id="dlSender" href="https://aka.doubaocdn.com/s/ovDUfc5PGz" download>下载发送端</a>
+      </div>
+      <div class="dl-item">
+        <span class="tag b">接收端</span>
+        <h3>装在无卡手机上</h3>
+        <div class="fname">smssync-receiver.apk</div>
+        <a class="btn b" id="dlReceiver" href="https://aka.doubaocdn.com/s/CyrqKSAwVj" download>下载接收端</a>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px">两端都要装，缺一不可。安卓 6.0 及以上（minSdk 23）。</p>
+  </div>
+
+  <div class="card">
+    <h2>三步用起来</h2>
+    <ol>
+      <li>两台手机连同一个 WiFi。</li>
+      <li>先打开两端 App，在发送端点<b>扫描局域网</b>，列表里出现接收端后点<b>连接</b>。</li>
+      <li>接收端点<b>启动服务</b>，并按提示把自己设为默认短信应用（这样短信才会进系统会话并弹通知）。</li>
+    </ol>
+    <p class="muted" style="margin-top:10px">搞定后：AI 侧取码接口 <code>http://接收端IP:8765/api/latest</code>。</p>
+  </div>
+
+  <div class="card">
+    <h2>更新日志</h2>
+    <div class="log">
+      <div class="ver">v1.2.0</div>
+      <ul>
+        <li>验证码识别大幅放宽：支持字母数字混合码、带分隔符的码（如 123-456）、最长 12 位数字码</li>
+        <li>关键词扩充到 20 多个（动态口令、提取码、passcode、token 等），没关键词时按上下文兜底</li>
+        <li>发送端默认不再按验证码过滤，全部短信都转发，避免漏码</li>
+        <li>新增「关于」页：版本、发布页、下载页一眼可见</li>
+      </ul>
+      <div class="ver">v1.1.0</div>
+      <ul>
+        <li>全新界面：卡片、圆角、状态色点、大按钮</li>
+        <li>局域网自动发现，点一下即连，不用手填 IP</li>
+        <li>发送端改用监听系统短信库，绕开部分 ROM 拦广播的问题</li>
+      </ul>
+      <div class="ver">v1.0.0</div>
+      <ul>
+        <li>首个可用版本：短信转发、默认短信应用接管、HTTP 取码接口</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>两个已知限制</h2>
+    <div class="warn">
+      1）回收站类拦截：部分国产 ROM（小米 MIUI 等）会拦第三方应用的短信广播，发送端已改为直接监听系统短信库，一般能绕过；若仍收不到，把 App 的电池策略设为「无限制」并允许自启动。<br>
+      2）华为等机型熄屏后会断 WiFi 射频，接收端会暂时从局域网消失。<b>请让接收端长期插着充电器并保持屏幕常亮</b>（App 内已设置插电常亮）。
+    </div>
+  </div>
+
+  <div class="foot">
+    短信同步 · 自研双端，手工构建，无第三方依赖<br>
+    仅供自用，请勿用于非法用途
+  </div>
+</div>
+</body>
+</html>

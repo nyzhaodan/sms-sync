@@ -1,0 +1,6 @@
+# 构建产物与签名密钥不入库
+keystore/
+*.jks
+*.keystore
+build/
+*.log
